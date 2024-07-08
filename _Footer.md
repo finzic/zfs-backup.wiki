@@ -3,7 +3,7 @@ ZFS Backup, (c) 2024 Luca Finzi Contini - Use it at your own risk but enjoy doin
 # zfs-backup
 A script and a method for my home personal backup system based on ZFS
 
-## TL;DR Quick Summary
+## System Summary
 
 - Server system: Ubuntu 22.04, 3 x 2TB WD RED HDDs used as ZFS raidz1 vdev pool (pool name: ``zfspool``). Around 4TB total available storage capacity.
 - Backup system: Raspberry Pi 4, 4GB RAM, 1 x 4TB WD BLUE used as ZFS simple vdev (just a vdev with a single device) 
