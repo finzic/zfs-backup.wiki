@@ -7,3 +7,6 @@ Enjoy!
 ## Table of Contents 
 
 [[History|MyZfsHistory]]
+[[System Summary|SystemSummary]]
+[[Linux Packages Installation|LinuxPackageInstallation]]
+
