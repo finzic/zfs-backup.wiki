@@ -42,3 +42,4 @@ On the remote server we want two features
 2) The Samba backup folders shall be READ ONLY: we do not want to modify our backups, otherwise... they would not be backups anymore :) 
 3) We want to be able to see all our snapshots through Windows'  Previous versions, as this screenshot: 
 < screenshot here >
+![Remote Samba Previous Versions](https://github.com/finzic/zfs-backup.wiki.git/images/remote-samba-previous-versions.png)
