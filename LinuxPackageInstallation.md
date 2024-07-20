@@ -1,4 +1,19 @@
 ## Linux Package Installation
+
+We have 2 VMs for the sake of demonstration: `nas` and `backup`, with the users defined as follows: 
+- `user@nas`
+- `buser@backup`
+Both systems are ubuntu 24.04 server version. 
+
+When installed, update packages to the latest on both: 
+
+`sudo apt update && sudo apt upgrade -y`
+
+Then install at least net-tools to be able to use `ifconfig`: 
+
+`sudo apt install net-tools`
+
+
 - Install packages on server: 
 	- zfsutils-linux
 	- pv 
