@@ -3,6 +3,8 @@
 	- zfsutils-linux
 	- pv 
 	- parallel
+        - samba
 
 - Install packages on backup system: 
 	- zfsutils-linux
+        - samba
