@@ -1,4 +1,4 @@
-### Create ZFS pool on NAS server 
+# Create ZFS pool on NAS server 
 - Suppose that NAS has /dev/sda as root, and that 3 disks will be used to create a `raidz` ZFS vdev, equivalent to a RAID-5 configuration.  
 - Install 3 unformatted disks. You do not even need to create a GPT partition table; ZFS tools will handle that too. 
 
@@ -113,7 +113,7 @@ user@nas:/mnt/raid/Documents$
 ```
 Looks like we have a writeable Documents filesystem under our ZFS `raidz` vdev, with 20GB of available disk space. 
 
-### Create ZFS pool on BACKUP server
+# Create ZFS pool on BACKUP server
 
 On the backup server, we will create two pools for the sake of demonstration : 
 - one simple pool with 1 disk, called `testpool` of size 20GB (which is the total available size of the `zfspool` pool)
