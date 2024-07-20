@@ -12,7 +12,7 @@ raidz \           # use raidz1 strategy, similar to RAID 5 of mdadm: you can loo
 /dev/disk/by-id/ata-VBOX_HARDDISK_VB736b0a1e-d314dba7 \ serial # of /dev/sdc
 /dev/disk/by-id/ata-VBOX_HARDDISK_VB3dfd818f-9b413e39 \ serial # of /dev/sdd
 ```
-
+I created 3 (virtual) disks of 10GB each; the resulting pool will have 20GB of available space, since 10GB are used for parity.  
 Now we have a pool. Test it with ``zpool status``:
 
 ```
@@ -111,8 +111,15 @@ drwxr-xr-x 2 user user 2 Jul 20 23:46 .
 drwxr-xr-x 3 user user 3 Jul 20 23:37 ..
 user@nas:/mnt/raid/Documents$ 
 ```
+Looks like we have a writeable Documents filesystem under our ZFS `raidz` vdev, with 20GB of available disk space. 
 
+### Create ZFS pool on BACKUP server
 
+On the backup server, we will create two pools for the sake of demonstration : 
+- one simple pool with 1 disk, called `testpool` of size 20GB (which is the total available size of the `zfspool` pool)
+- one slightly more complex pool with 2 mirrored disks called 'backuppool`, both of 20GB so that the total available size will be again 20GB.
+
+## Creating the `testpool` pool 
 
 
 
