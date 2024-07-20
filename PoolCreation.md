@@ -45,15 +45,73 @@ tmpfs                              5.0M     0  5.0M   0% /run/lock
 tmpfs                              392M   12K  392M   1% /run/user/1000
 zfspool                             20G  128K   20G   1% /zfspool
 ```
-I prefer to mount it under `/mnt/raid`,  so let's create that mountpoint and make it freely available to the users of the NAS. 
+I prefer to mount it under `/mnt/raid`,  so let's create that mountpoint. 
 ```
-sudo mkdir -p /mnt/raid
-sudo chmod 777 /mnt/raid
-ser@nas:~$ sudo zfs set mountpoint=/mnt/raid zfspool
+user@nas:~$ sudo mkdir -p /mnt/raid
+user@nas:~$ sudo zfs set mountpoint=/mnt/raid zfspool
 user@nas:~$ zfs list
 NAME      USED  AVAIL  REFER  MOUNTPOINT
 zfspool   607K  19.0G   128K  /mnt/raid
 ```
+Let's then create a filesystem that will hold our documents. I created many of them to separate music, photos, documents. Here we will just use one single filesystem; if you want more of them, just repeat for all the filesystems you wish to create. 
+```
+user@nas:~$ sudo zfs create zfspool/Documents
+user@nas:~$ zfs list
+NAME                USED  AVAIL  REFER  MOUNTPOINT
+zfspool             815K  19.0G   128K  /mnt/raid
+zfspool/Documents   128K  19.0G   128K  /mnt/raid/Documents
+````
+Let's enable LZ4 compression on our filesystem. It is absolutely unnoticeable and can save us some space with compressible files. 
+```
+user@nas:~$ sudo zfs set compression=lz4 zfspool/Documents
+user@nas:~$ zfs get compression zfspool/Documents
+NAME               PROPERTY     VALUE           SOURCE
+zfspool/Documents  compression  lz4             local
+```
+Now we have our filesystem mounted on `/mnt/raid/Documents`. We need to make it accessible to the user `user`: 
+```
+user@nas:/mnt$ ls -la
+total 9
+drwxr-xr-x  3 root root 4096 Jul 20 23:32 .
+drwxr-xr-x 23 root root 4096 Jul 20 23:37 ..
+drwxr-xr-x  3 root root    3 Jul 20 23:37 raid
+user@nas:/mnt$ sudo chown user:user /mnt/raid
+user@nas:/mnt$ ls -la
+total 9
+drwxr-xr-x  3 root root 4096 Jul 20 23:32 .
+drwxr-xr-x 23 root root 4096 Jul 20 23:37 ..
+drwxr-xr-x  3 user user    3 Jul 20 23:37 raid
+user@nas:/mnt$ cd raid
+user@nas:/mnt/raid$ ls -la
+total 5
+drwxr-xr-x 3 user user    3 Jul 20 23:37 .
+drwxr-xr-x 3 root root 4096 Jul 20 23:32 ..
+drwxr-xr-x 2 root root    2 Jul 20 23:37 Documents
+user@nas:/mnt/raid$ sudo chown user:user Documents
+user@nas:/mnt/raid$ ls -la
+total 5
+drwxr-xr-x 3 user user    3 Jul 20 23:37 .
+drwxr-xr-x 3 root root 4096 Jul 20 23:32 ..
+drwxr-xr-x 2 user user    2 Jul 20 23:37 Documents
+user@nas:/mnt/raid$ cd Documents
+user@nas:/mnt/raid/Documents$ ls -la
+total 1
+drwxr-xr-x 2 user user 2 Jul 20 23:37 .
+drwxr-xr-x 3 user user 3 Jul 20 23:37 ..
+user@nas:/mnt/raid/Documents$ touch foo
+user@nas:/mnt/raid/Documents$ ls -la
+total 2
+drwxr-xr-x 2 user user 3 Jul 20 23:46 .
+drwxr-xr-x 3 user user 3 Jul 20 23:37 ..
+-rw-rw-r-- 1 user user 0 Jul 20 23:46 foo
+user@nas:/mnt/raid/Documents$ rm foo
+user@nas:/mnt/raid/Documents$ ls -la
+total 1
+drwxr-xr-x 2 user user 2 Jul 20 23:46 .
+drwxr-xr-x 3 user user 3 Jul 20 23:37 ..
+user@nas:/mnt/raid/Documents$ 
+```
+
 
 
 
