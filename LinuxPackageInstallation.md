@@ -25,4 +25,7 @@ Then install at least net-tools to be able to use `ifconfig`:
 - Install packages on backup system: 
 	- zfsutils-linux
         - samba
+
 `sudo apt install zfsutils-linux pv parallel samba`
+
+
