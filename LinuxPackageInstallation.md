@@ -1,8 +1,8 @@
 ## Linux Package Installation
 - Install packages on server: 
-	- zfstools-linux
+	- zfsutils-linux
 	- pv 
 	- parallel
 
 - Install packages on backup system: 
-	- zfstools-linux
+	- zfsutils-linux
