@@ -35,6 +35,7 @@ DST_USERNAME=buser
 DST_ADDR=backup
 ```
 
+Save your file. 
 You're good to go with your first backup! Let's do it! 
 
 
