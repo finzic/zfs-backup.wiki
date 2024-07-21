@@ -3,9 +3,10 @@
 We have 2 VMs for the sake of demonstration: `nas` and `backup`, with the users defined as follows: 
 - `user@nas`
 - `buser@backup`
-Both systems are ubuntu 24.04 server version. 
 
-When installed, update packages to the latest on both: 
+Both systems are Ubuntu 24.04 server version. 
+
+After VM creation and Ubuntu installation, update packages to the latest on both: 
 
 `sudo apt update && sudo apt upgrade -y`
 
@@ -18,14 +19,14 @@ Then install at least net-tools to be able to use `ifconfig`:
 	- zfsutils-linux
 	- pv 
 	- parallel
-        - samba
+    - samba
 
 `sudo apt install zfsutils-linux pv parallel samba`
 
 - Install packages on backup system: 
 	- zfsutils-linux
-        - samba
+    - samba
 
-`sudo apt install zfsutils-linux pv parallel samba`
+`sudo apt install zfsutils-linux samba`
 
 
