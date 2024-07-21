@@ -42,13 +42,13 @@ user@nas:~$ ssh-copy-id buser@backup
 buser@backup's password:
 
 Number of key(s) added: 1
+user@nas:~$ 
+```
 
 Now try logging into the machine, with:   "ssh 'buser@backup'"
 and check to make sure that only the key(s) you wanted were added.
 
-user@nas:~$
-user@nas:~$
-user@nas:~$
+```
 user@nas:~$ ssh buser@backup
 Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-38-generic x86_64)
 
@@ -85,6 +85,7 @@ buser@backup:~$ exit
 logout
 Connection to backup closed.  
 ```
+OK, so far we are able to SSH to the backup server using the `buser` user 
 
 ## SUDO configuration of the `buser` user on `backup`
 This is not sufficient, though, because the script contains some `ssh` with `sudo` commands, so we must setup `buser` on `backup` server so that it would not require to type its password: 

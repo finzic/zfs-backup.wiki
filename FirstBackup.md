@@ -87,5 +87,5 @@ backuppool/DocumentsBackup@2024.07.21-02.10.05     0B      -   145M  -
 buser@backup:~$
 ```
 
-Now we're ready to check this on our Windows PC. 
+Now we're ready to check this on our Windows PC. Go to [RemoteServerSambaConfig] then. 
 

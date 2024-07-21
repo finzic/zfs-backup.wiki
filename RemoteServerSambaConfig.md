@@ -37,7 +37,7 @@ shadow:snapdir = /mnt/storage/DocumentsBackup/.zfs/snapshot
 ```
 
 Please note that in this file the stanza is named after the destination filesystem `DocumentsBackup`.
-The real magit starts with the `vfs object` line, which uses this `shadow_copy2` plugin, and the following lines describe where to find the snapshots that will be exposed in the Windows `Previous Versions` window. 
+The real magic starts with the `vfs object` line, which uses this `shadow_copy2` plugin, and the following lines describe where to find the snapshots that will be exposed in the Windows `Previous Versions` window. 
 
 Then we enable the `buser` user as a Samba user with `smbpasswd`: 
 
