@@ -6,3 +6,5 @@
 - Samba configuration: 
     - https://wiki.gentoo.org/wiki/Samba_shadow_copies
     - https://forum.openmediavault.org/index.php?thread/7331-guide-windows-previous-versions-and-samba-btrfs-atomic-cow-volume-shadow-copy/
+- getopts: 
+    - https://www.howtogeek.com/778410/how-to-use-getopts-to-parse-linux-shell-script-options/
