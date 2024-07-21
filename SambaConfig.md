@@ -21,20 +21,39 @@ encrypt passwords = YES
 max protocol = SMB3
 min protocol = SMB2
 
-write cache size = 2097152
 min receivefile size = 16384
 getwd cache = true
 
-socket options = IPTOS_LOWDELAY TCP_NODELAY SO_RCVBUF=65536 SO_SNDBUF=65536
 use sendfile = yes
 
 [Documents]
 comment = General Purpose Documents folder
 path = /mnt/raid/Documents
-valid users = finzic
+valid users = user
 public = yes
 writable = yes
 ```
+Restart Samba services to make it available: 
+```
+sudo systemctl restart smbd
+sudo systemctl restart nmbd
+```
+Here we will use the simplest way to access Samba, which is creating a user with `smbpasswd` and assigning a password to it; more compex security configuration is outside the purpose of this document. 
+Let's create the `user` user also within samba with a password of your choice: 
+```
+user@nas:/etc/samba$ sudo smbpasswd -a user
+New SMB password:
+Retype new SMB password:
+Added user user.
+```
+Let's check that we are able to access it on Windows: 
+- open your Windows Explorer and point to `\\nas`
+- A popup shall open to ask you for username and password; enter the username and password just supplied to `smbpasswd`
+- you will then be presented with the new Samba share `Documents`: 
+![NAS new share 'Documents'](https://github.com/finzic/zfs-backup/blob/main/images/nas-samba-share.png)
+
+
+
 
 ## Remote Server Samba Configuration
 On the remote server we want these features

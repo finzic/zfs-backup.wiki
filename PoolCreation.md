@@ -192,6 +192,15 @@ config:
 
 errors: No known data errors
 ```
+Let's mount `backuppool` on `/mnt/storage` for example: 
+```
+buser@backup:~$ sudo zfs set mountpoint=/mnt/storage backuppool
+buser@backup:~$ zfs list
+NAME         USED  AVAIL  REFER  MOUNTPOINT
+backuppool   432K  18.9G    96K  /mnt/storage
+testpool     160K  18.9G    24K  /mnt/test
+```
+Enough for pool creation, let's dance some Samba and enable our NAS to be able to get files. 
 
 
 
