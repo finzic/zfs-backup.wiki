@@ -4,13 +4,39 @@ We will see the first backup operation, which is different from the others becau
 In case of a filesystem with previous snapshots, if you specify a different configuration file for a different destination, a "first backup" operation will be performed, transferring all snapshots. 
 
 ##  clone the `zfs-backup` repository to `nas`
+
 ```
-clone
+user@nas:~/src$ mkdir -p ~/src
+user@nas:~/src$ cd src
+user@nas:~/src$ git clone https://github.com/finzic/zfs-backup.git
 ```
+
 ## Create the Backup Configuration File
+We will create a sample backup configuration file. 
+
+-   Our source will be `zfspool/Documents` on the NAS server; 
+-   Our destination will be `backuppool/DocumentsBackup` on the BACKUP server `backup` with the user `buser` 
+
 ``` 
-cd <zfs-backup folder>
+user@nas:~/src$ cd ~/src/zfs-backup
+nano -w ExampleDocuments.bkp
 ```
+
+In the `nano` editor type as follows: 
+
+```
+SRC_POOL=zfspool
+SRC_DATASET=Documents
+
+DST_POOL=backuppool
+DST_DATASET=DocumentsBackup
+
+DST_USERNAME=buser
+DST_ADDR=backup
+```
+
+You're good to go with your first backup! Let's do it! 
+
 
 ## Backup Execution
 
