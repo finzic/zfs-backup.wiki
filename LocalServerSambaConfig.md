@@ -33,6 +33,21 @@ valid users = user
 public = yes
 writable = yes
 ```
+
+```
+[Documents]
+comment = ZFS raidz disks vdev Documents folde
+path=/mnt/storage/Documents
+valid users = user
+read only = yes
+vfs objects = shadow_copy2
+shadow:localtime = yes
+shadow:format = %Y.%m.%d-%H.%M.%S
+shadow:sort = desc
+shadow:basedir = /mnt/storage/Documents
+shadow:snapdir = /mnt/storage/Documents/.zfs/snapshot
+
+
 Restart Samba services to make it available: 
 ```
 sudo systemctl restart smbd
