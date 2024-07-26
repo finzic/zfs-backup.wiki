@@ -69,6 +69,6 @@ I believe it is pretty awesome.
 
 What do you think about it? 
 
-Enough bragging, let's continue with [[Samba configuration on the NAS|LocalServerSambaConfig]]
+Enough bragging, let's continue with [[normal backup operations|OngoingSubsequentBackups]]. 
 
 
