@@ -1,6 +1,10 @@
-# Creating the Local User on the Local Server
+# Configuring the Local User on the Local Server
+Local `nas` user configuration requires these steps: 
+- SSH keys creation and propagation to the `backup` server
+- Test SSH keys
+- `sudo` passwordless setup
 
-# SSH Keys
+## SSH keys creation 
 We need to create SSH keys to seamlessly execute to the `backup` server from our `nas` server during `zfs-backup.sh` operations. 
 
 Here we will create shiny new `ed25519` keys on our `nas` machine and send them to the `backup` machine and test them: 
@@ -46,7 +50,7 @@ buser@backup's password:
 Number of key(s) added: 1
 user@nas:~$ 
 ```
-
+## Testing for SSH Keys
 Now try logging into the machine, with:   "ssh 'buser@backup'"
 and check to make sure that only the key(s) you wanted were added.
 
@@ -87,12 +91,51 @@ buser@backup:~$ exit
 logout
 Connection to backup closed.  
 ```
-OK, so far we are able to SSH to the backup server using the `buser` user 
+OK, so far we are able to SSH to the backup server using the `buser` user. 
 
+## Sudo without password on the Local Server
+The local `nas` user uses `sudo` because the key ZFS commands within the script requires superuser rights. 
+This comes from the Linux implementation of the ZFS tools: 
+Even if there is the `zfs allow` command which enables to delegate some command execution rights to a user, so that they do not need to execute commands as `sudo`, Linux implementation has issues with regards to the most critical commands used here. 
 
-Now we should be OK with the SSH configuration. 
+A quote from the Ubuntu `zfs allow` man pages: 
+```
+DESCRIPTION
+       zfs allow filesystem|volume
+         Displays  permissions  that  have been delegated on the specified filesystem or volume.
+         See the other forms of zfs allow for more information.
 
+         Delegations are supported under Linux with the exception of mount, unmount, mountpoint,
+         canmount, rename, and share.  These permissions cannot be delegated because  the  Linux
+         mount(8) command restricts modifications of the global namespace to the root user.
 
-## Sudo user
-## SSH Keys
-## Testing for SSH Keys
+```
+For this reason, we need `user` to belong to `sudo` group. 
+Our script might be run from a `cron` job so we need to be able to run it without asking for password. 
+
+- execute the command `sudo visudo` to modify `sudo` user configuration
+- Add the following line at the very end of the file: 
+```
+# my user 'user'
+user   ALL=(ALL) NOPASSWD: ALL
+```
+- Save and exit
+
+Let's test it: 
+
+```
+user@nas:~/src/zfs-backup$ ls -la /root
+ls: cannot open directory '/root': Permission denied
+user@nas:~/src/zfs-backup$ sudo ls -la /root
+total 32
+drwx------  5 root root 4096 Jul 23 20:10 .
+drwxr-xr-x 23 root root 4096 Jul 20 23:37 ..
+-rw-------  1 root root    5 Jul 23 20:10 .bash_history
+-rw-r--r--  1 root root 3106 Apr 22 13:04 .bashrc
+drwxr-xr-x  3 root root 4096 Jul 21 00:37 .local
+-rw-r--r--  1 root root  161 Apr 22 13:04 .profile
+drwx------  3 root root 4096 Jul 19 17:41 snap
+drwx------  2 root root 4096 Jul 21 01:39 .ssh
+user@nas:~/src/zfs-backup$
+```
+Enough, let's go to fix the [[remote user|RemoteUserServer]]. 

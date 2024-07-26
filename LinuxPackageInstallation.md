@@ -29,4 +29,4 @@ Then install at least net-tools to be able to use `ifconfig`:
 
 `sudo apt install zfsutils-linux samba`
 
-
+On to the [[local server user configuration|LocalServerUser]].

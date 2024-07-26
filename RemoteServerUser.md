@@ -29,4 +29,4 @@ user@nas:~$ echo "This is a nice test" | ssh buser@backup sudo cat /root/message
 This is a nice test
 user@nas:~$
 ```
-This is good enough for the Remote Server user `buser`. 
+This is good enough for the Remote Server user `buser`. Now let's create the [[ZFS local pool|ZFSLocalPoolCreation]].

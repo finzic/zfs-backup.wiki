@@ -1,4 +1,4 @@
-## Remote Server Samba Configuration
+# Remote Server Samba Configuration
 On the remote server we want these features
 1) Normal Samba folders of our backed up data; 
 2) The Samba backup folders shall be READ ONLY: we do not want to modify our backups, otherwise... they would not be backups anymore :) 
@@ -10,8 +10,8 @@ On the remote server we want these features
 Here is the configuration file `/etc/samba/smb.conf` : 
 ```
 [global]
-workgroup = <THESAME>
-netbios name = <BackupServerName>
+workgroup = WORKGROUP
+netbios name = BACKUP
 wins support = 1
 log level = 1
 max log size = 1000
@@ -62,5 +62,7 @@ Now let's check on Windows:
 ![Backup Server: opening a file from Windows via Samba Share](https://github.com/finzic/zfs-backup/blob/main/images/backup-open-file.png) 
 - The backup data is set to read only: verify this by trying to delete a file from Windows. You will obtain a 'permission' problem like this: 
 ![Backup Server: trying to delete a file returns error](https://github.com/finzic/zfs-backup/blob/main/images/backup-delete-file-not-allowed.png)
-- That's the main workings of the system. I believe it is pretty awesome. What do you think about it? 
+
+That's the main workings of the system. I believe it is pretty awesome. What do you think about it? Enough bragging, let's continue with [[Samba configuration on the `nas`|LocalServerSambaConfig]]
+
 

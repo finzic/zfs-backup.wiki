@@ -2,7 +2,7 @@
 
 On the backup server, we will create two pools for the sake of demonstration : 
 - one simple pool with 1 disk, called `testpool` of size 20GB (which is the total available size of the `zfspool` pool) -> `/dev/sdd`
-- one slightly more complex pool with 2 mirrored disks called 'backuppool`, both of 20GB so that the total available size will be again 20GB -> `/dev/sdb`, `/dev/sdc` 
+- one slightly more complex pool with 2 mirrored disks called `backuppool`, both of 20GB so that the total available size will be again 20GB -> `/dev/sdb`, `/dev/sdc` 
 
 Just a sidenote: with VirtualBox, the command `vboximg-mount --list` will give you information about VDI disk image files UUID that you can match with information in `/dev/disk/by-id/...`; on a real Linux box it is easier to match `/dev/disk/by-id/...` with `/dev/sdX`. 
 
@@ -81,4 +81,4 @@ NAME         USED  AVAIL  REFER  MOUNTPOINT
 backuppool   432K  18.9G    96K  /mnt/storage
 testpool     160K  18.9G    24K  /mnt/test
 ```
-Enough for pool creation, let's dance some Samba and enable our NAS to be able to get files. 
+Enough for pool creation, let's do our [[first backup|FirstBackup]], shall we? 

@@ -1,7 +1,8 @@
-# Creating the Local ZFS Pool 'nas`for data storage 
+# Creating the Local ZFS Pool 'nas`for data storage
+This is fun: we are about to unleash ZFS capabilities on our `nas` machine. Fasten your seatbelts and get ready.  
 
-## Pool Creaton on `nas`
-- Suppose that NAS has /dev/sda as root, and that 3 disks will be used to create a `raidz` ZFS vdev, equivalent to a RAID-5 configuration.  
+## Pool Creation on `nas`
+- Suppose that NAS has `/dev/sda` as root, and that 3 disks will be used to create a `raidz` ZFS vdev, equivalent to a RAID-5 configuration.  
 - Install 3 unformatted disks. You do not even need to create a GPT partition table; ZFS tools will handle that too. 
 
 ```
@@ -49,7 +50,7 @@ tmpfs                              5.0M     0  5.0M   0% /run/lock
 tmpfs                              392M   12K  392M   1% /run/user/1000
 zfspool                             20G  128K   20G   1% /zfspool
 ```
-I prefer to mount it under `/mnt/raid`,  so let's create that mountpoint. 
+I like to mount it under `/mnt/raid`,  so let's create that mountpoint. 
 ```
 user@nas:~$ sudo mkdir -p /mnt/raid
 user@nas:~$ sudo zfs set mountpoint=/mnt/raid zfspool
@@ -118,3 +119,5 @@ drwxr-xr-x 3 user user 3 Jul 20 23:37 ..
 user@nas:/mnt/raid/Documents$ 
 ```
 Looks like we have a writeable Documents filesystem under our ZFS `raidz` vdev, with 20GB of available disk space. 
+
+Now head on to the `backup` server to create the [[backup pool|ZFSRemotePoolCreation]]. 
