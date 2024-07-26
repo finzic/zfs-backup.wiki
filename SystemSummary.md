@@ -21,7 +21,9 @@
 	- 1 x 4TB WD BLUE used as ZFS simple vdev (just a vdev with a single device) 
 
 When my 4TB WD BLUE died (!) after years and years of service, I seriously considered upgrading all disks doubling the capacity. 
+
 And so I did. 
+
 Now the man raidz1 pool is made of 3 x 4TB WD RED Plus disks, and the backup is made of 1 x 8TB Seagate IronWolf disk. 
 
 On to the [[Linux packages installation|LinuxPackageInstallation]].
