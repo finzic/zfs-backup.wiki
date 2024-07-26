@@ -1,5 +1,5 @@
 # Samba Configuration on the Local Server
-You will want to access your local server easily via Samba from your home Windows PCs or whatever. Here is how to configure it as an example. 
+You will want to access your local `nas` server easily via Samba from your home Windows PCs or whatever. Here is how to configure it as an example. 
 ## Example Samba Configuration
 Edit your `/etc/samba/smb.conf` file as follows:  
 ```

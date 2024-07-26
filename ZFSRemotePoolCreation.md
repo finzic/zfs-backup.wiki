@@ -81,4 +81,4 @@ NAME         USED  AVAIL  REFER  MOUNTPOINT
 backuppool   432K  18.9G    96K  /mnt/storage
 testpool     160K  18.9G    24K  /mnt/test
 ```
-Enough for pool creation, let's do our [[first backup|FirstBackup]], shall we? 
+Enough for pool creation, let's configure samba on the `nas` as in [[local server Samba configuration|LocalServerSambaConfig]], shall we? 
