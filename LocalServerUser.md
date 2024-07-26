@@ -142,4 +142,4 @@ drwx------  3 root root 4096 Jul 19 17:41 snap
 drwx------  2 root root 4096 Jul 21 01:39 .ssh
 user@nas:~/src/zfs-backup$
 ```
-Enough, let's go to fix the [[remote user|RemoteUserServer]]. 
+Enough, let's go to fix the [[remote user|RemoteServerUser]]. 
