@@ -65,7 +65,7 @@ Let's back it up:
 user@nas:~/src/zfs-backup$ ./zfs-backup.sh -b ExampleDocuments 
 
 ####################################################################################################
-                 ZFS Backup Script by Luca Finzi Contini - server name = nas
+                 ZFS Backup Script - server name = nas
 ####################################################################################################
 
 Starting Zfs Backup - Backup operation requested. 
