@@ -1,5 +1,5 @@
 # Configuring User on the Remote Server
-We created the `buser` user on the `backup` server. As the default user on an Ubuntu 24.04 server installation, is is a `sudoer`, so it can `sudo` to execute privileged commands. But we need a little bit more. 
+We created the `buser` user on the `backup` server. As the default user on an Ubuntu 24.04 server installation, it is a `sudoer`, so it can `sudo` to execute privileged commands. But we need a little bit more. 
 
 ## `sudo` configuration of the `buser` user on `backup`
 Since our `zfs-backup.sh` script  contains some `ssh` with `sudo` commands, we must setup `buser` on `backup` server so that it would not require to type its password: 
