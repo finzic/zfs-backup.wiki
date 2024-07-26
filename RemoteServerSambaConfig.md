@@ -63,6 +63,12 @@ Now let's check on Windows:
 - The backup data is set to read only: verify this by trying to delete a file from Windows. You will obtain a 'permission' problem like this: 
 ![Backup Server: trying to delete a file returns error](https://github.com/finzic/zfs-backup/blob/main/images/backup-delete-file-not-allowed.png)
 
-That's the main workings of the system. I believe it is pretty awesome. What do you think about it? Enough bragging, let's continue with [[Samba configuration on the NAS|LocalServerSambaConfig]]
+That's the main workings of the system. 
+
+I believe it is pretty awesome. 
+
+What do you think about it? 
+
+Enough bragging, let's continue with [[Samba configuration on the NAS|LocalServerSambaConfig]]
 
 
