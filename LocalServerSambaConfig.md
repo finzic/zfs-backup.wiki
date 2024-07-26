@@ -72,4 +72,4 @@ This scenario allows for some user (Thanks, Francesco!) to just use the system e
 One could simply set up a `nas` machine and have it hold their precious files and perform snapshots as desired, keeping that old version of that script you desperately need but you deleted in some distant past... and you just do not think you need backups (are you really sure about that?!). 
 
 ## On with the instructions
-Let's proceed with normal, `backup`-aware installation, covering the [[steady-state normal backup operation|OngoingSubsequentBackups]].
+Let's proceed with normal, `backup`-aware installation, configuring the [[remote Samba server|RemoteServerSambaConfig]]. 
