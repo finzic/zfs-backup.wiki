@@ -7,7 +7,8 @@ Local `nas` user configuration requires these steps:
 ## SSH keys creation 
 We need to create SSH keys to seamlessly execute to the `backup` server from our `nas` server during `zfs-backup.sh` operations. 
 
-Here we will create shiny new `ed25519` keys on our `nas` machine and send them to the `backup` machine and test them: 
+Here we will create shiny new `ed25519` keys on our `nas` machine.
+
 ```
 user@nas:~$ ssh-keygen -t ed25519
 Generating public/private ed25519 key pair.
@@ -40,7 +41,10 @@ drwxr-x--- 5 user user 4096 Jul 21 01:10 ..
 -rw------- 1 user user 1784 Jul 21 01:09 known_hosts
 -rw------- 1 user user  948 Jul 21 01:09 known_hosts.old
 user@nas:~$
-
+```
+## SSH key propagation to the `backup` server 
+Let's send the key to our `backup` server: 
+```
 user@nas:~$ ssh-copy-id buser@backup
 /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/user/.ssh/id_ed25519.pub"
 /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
@@ -50,7 +54,7 @@ buser@backup's password:
 Number of key(s) added: 1
 user@nas:~$ 
 ```
-## Testing for SSH Keys
+## Test for correct SSH Keys propagation
 Now try logging into the machine, with:   "ssh 'buser@backup'"
 and check to make sure that only the key(s) you wanted were added.
 

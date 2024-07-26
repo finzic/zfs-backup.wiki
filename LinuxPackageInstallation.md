@@ -20,7 +20,8 @@ Then install at least net-tools to be able to use `ifconfig`:
 	- pv 
 		- Simple tool that allows to (v)iew information about a (p) pipe. It's a pipe viewer :) 
 	- parallel
-		- tool that parallelizes the execution of something else. It is used to compute `md5sum`s of files in parallel.
+		- tool that parallelizes the execution of something else. 
+		- It is used to compute `md5sum`s of files in parallel.
     - samba
 		- You all need to be able to access to your ZFS marvels from a PC, don't you? 
 
