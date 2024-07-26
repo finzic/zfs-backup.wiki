@@ -22,14 +22,13 @@ Enjoy!
 5. [[ZFS Pool Creation on Local Server|ZFSLocalPoolCreation]]
 6. [[ZFS Pool Creation on Remote Server|ZFSRemotePoolCreation]]
 7. [[Local Server Samba Configuration|LocalServerSambaConfig]]
-8. [[Remote Server Samba Configuration|RemoteServerSambaConfig]]
-9. [[Backup Configuration File|BackupCfgFile]]
-10. [[First Backup|FirstBackup]]
-11. [[Ongoing Subsequent Backups|OngoingSubsequentBackups]]
-12. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
-13. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
-14. [[References|References]]
-15. [[History|MyZfsHistory]]
+8. [[First Backup|FirstBackup]]
+9. [[Remote Server Samba Configuration|RemoteServerSambaConfig]]
+10. [[Ongoing Subsequent Backups|OngoingSubsequentBackups]]
+11. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
+12. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
+13. [[References|References]]
+14. [[History|MyZfsHistory]]
 
 So let's start with the [[summary|SystemSummary]]. 
 
