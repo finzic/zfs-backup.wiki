@@ -22,6 +22,8 @@ Then install at least net-tools to be able to use `ifconfig`:
 	- parallel
 		- tool that parallelizes the execution of something else. 
 		- It is used to compute `md5sum`s of files in parallel.
+	- avahi-daemon 
+		- useful to be able to reach the machine as `nas.local`
     - samba
 		- You all need to be able to access to your ZFS marvels from a PC, don't you? 
 
@@ -29,6 +31,8 @@ Then install at least net-tools to be able to use `ifconfig`:
 
 ## Install packages on backup system: 
 	- zfsutils-linux
+	- avahi-daemon 
+		- useful to be able to reach the machine as `backup.local`
     - samba
 
 `sudo apt install zfsutils-linux samba`
