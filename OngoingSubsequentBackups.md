@@ -86,6 +86,12 @@ backuppool/DocumentsBackup@2024.07.26-00.48.47   744K      -   474M  -
 backuppool/DocumentsBackup@2024.08.06-23.17.00     0B      -   473M  -
 buser@backup:~$
 ```
+Here what the "Previous Versions" tabs look like for both `nas` and `backup`: 
+![First 2 snapshots of both NAS and BACKUP](https://github.com/finzic/zfs-backup/blob/main/images/nas-and-backup-snapshots.png)
+
+## Opening two different `nas` snapshots in Windows 
+
+## Opening two different `backup` snapshots in Windows
 
 
 ## Do previous activity N times
