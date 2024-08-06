@@ -24,7 +24,7 @@ Enjoy!
 7. [[Local Server Samba Configuration|LocalServerSambaConfig]]
 8. [[First Backup|FirstBackup]]
 9. [[Remote Server Samba Configuration|RemoteServerSambaConfig]]
-10. [[Ongoing Subsequent Backups|OngoingSubsequentBackups]]
+10. [[Normal Backup Operations|NormalBackupOperations]]
 11. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
 12. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
 13. [[References|References]]
