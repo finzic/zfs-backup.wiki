@@ -33,6 +33,18 @@ config:
 
 errors: No known data errors
 ```
+
+## Setting pool property
+- It is advisable to set the `xattr=sa` property at the pool level, so that it will be inherited from the filesystem(s) we will create on it. This prevents the storage of additional file attributes that would clutter differences and get in the way. 
+```
+user@nas:~/src/zfs-backup$ sudo zfs set xattr=sa zfspool
+user@nas:~/src/zfs-backup$ zfs get xattr
+NAME                                   PROPERTY  VALUE  SOURCE
+zfspool                                xattr     sa     local
+zfspool/Documents                      xattr     sa     inherited from zfspool
+zfspool/Documents@2024.07.26-00.48.47  xattr     sa     inherited from zfspool
+```
+
 ## Mounting the pool on `/mnt/raid` 
 
 By default the pool will be mounted on `/zfspool` : 
