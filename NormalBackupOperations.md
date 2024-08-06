@@ -1,4 +1,4 @@
-# Ongoing, Subsequent Backup Operations
+# Normal Backup Operations
 So far we have seen just the first backup. 
 
 Here is a list of normal backup situations that needs to be covered. 
