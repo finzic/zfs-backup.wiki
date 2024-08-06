@@ -97,6 +97,9 @@ Here you can see that the dates are different. Files in red in the first snapsho
 
 ## Opening two different `backup` snapshots in Windows
 
+Same thing as before, but opening the two snapshots on the `backup` server: 
+
+![First two snapshots - differences from BACKUP](https://github.com/finzic/zfs-backup/blob/main/images/backup-two-snapshots.png)
 
 ## Do previous activity N times
 
