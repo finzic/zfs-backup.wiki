@@ -87,9 +87,13 @@ backuppool/DocumentsBackup@2024.08.06-23.17.00     0B      -   473M  -
 buser@backup:~$
 ```
 Here what the "Previous Versions" tabs look like for both `nas` and `backup`: 
+
 ![First 2 snapshots of both NAS and BACKUP](https://github.com/finzic/zfs-backup/blob/main/images/nas-and-backup-snapshots.png)
 
 ## Opening two different `nas` snapshots in Windows 
+Here you can see that the dates are different. Files in red in the first snapshot have been deleted and do not appear in the second snapshot. There is a modified file in yellow. The new file is circled in green. 
+
+![First two snapshots - differences from NAS](https://github.com/finzic/zfs-backup/blob/main/images/nas-two-snapshots.png)
 
 ## Opening two different `backup` snapshots in Windows
 
