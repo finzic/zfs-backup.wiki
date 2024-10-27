@@ -1,4 +1,4 @@
-# Creating the Local ZFS Pool `nas`for data storage
+# Creating the Local ZFS Pool on `nas` local server for data storage
 This is fun: we are about to unleash ZFS capabilities on our `nas` machine. Fasten your seatbelts and get ready.  
 
 ## Pool Creation on `nas`

@@ -1,6 +1,6 @@
-## System Summary
+# System Summary
 
-# Test system
+## Test system
 
 - Two VirtualBox VMs with 4GB RAM each, one 8 GB system disk VDI.
 - Ubuntu 24.04 server installed on both of them
@@ -9,7 +9,7 @@
 	- 2 x 40GB VDI disks that will be used as ZFS mirror vdev pool  
     - 1 x 40GB VDI disk  that will be used as ZFS single-disk vdev pool        
 
-# Original system
+## Original system
 
 - `nas` Server system: 
 	- Ubuntu 22.04 
