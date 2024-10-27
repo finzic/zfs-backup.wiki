@@ -101,9 +101,7 @@ Same thing as before, but opening the two snapshots on the `backup` server:
 
 ![First two snapshots - differences from BACKUP](https://github.com/finzic/zfs-backup/blob/main/images/backup-two-snapshots.png)
 
-## Do previous activity N times
-
-## Create some local snapshots and afterwards perform a backup 
+Now let's see a different usage: no backup server involved, just a local NAS with several snapshots -> head on to [[Local Snapshots Only|LocalSnapshotsOnly]]
 
 ## Backup on different destinations 
 

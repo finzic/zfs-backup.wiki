@@ -25,10 +25,13 @@ Enjoy!
 8. [[First Backup|FirstBackup]]
 9. [[Remote Server Samba Configuration|RemoteServerSambaConfig]]
 10. [[Normal Backup Operations|NormalBackupOperations]]
-11. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
-12. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
-13. [[References|References]]
-14. [[History|MyZfsHistory]]
+11. [[Making Snapshots on the NAS only|LocalSnapshotsOnly]]
+12. [[Backup after several snapshots|BackupAfterSeveralSnapshots]]
+13. [[Backup to Multiple Destinations|BackupToMultipleDestinations]]
+14. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
+15. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
+16. [[References|References]]
+17. [[History|MyZfsHistory]]
 
 So let's start with the [[summary|SystemSummary]]. 
 
