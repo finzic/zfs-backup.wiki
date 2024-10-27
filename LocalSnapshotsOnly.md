@@ -104,6 +104,7 @@ Here is the corresponding content:
 
 ### Final situation
 Here is the final situation of our `nas`, with several snapshots. 
+
 ![Final Situation](https://github.com/finzic/zfs-backup/blob/main/images/multiple-local-snapshots.png)
 
 Let's say that, after some local snapshot, we made up our mind and now we want to backup all the situation we have on `nas` over to the `backup` server. Let's check out [[Backup after several snapshots|BackupAfterSeveralSnapshots]] ! 
