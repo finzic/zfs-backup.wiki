@@ -72,8 +72,6 @@ Two basic scenarios: we leave the 'bad' disk connected, or not.
 
 ## Complete Disk Change on `raidz` pool to augment capacity
 To augment your vdev capacity, you need to perform the Single Change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`
-```
-
 
 ## How to Change ZFS Disk on the `mirror` pool on the `backup` server
 
