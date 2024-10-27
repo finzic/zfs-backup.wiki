@@ -1,5 +1,6 @@
 ## Making Snapshots on the NAS only
 Sometimes a user might want to have only a NAS server with snapshots, and no backup server (not adviseable, but it is a possible choice anyway). 
+
 This scenario was suggested to me by my friend Francesco. Thank you, Frank! :) 
 
 In detail, his use case is just having a `nas` that can perform local snapshots, which could be browsed via Samba as we already have set up. 
@@ -101,5 +102,9 @@ Snapshot operation complete.
 Here is the corresponding content: 
 ![Changing 2 files](https://github.com/finzic/zfs-backup/blob/main/images/local-snapshot-3.png)
 
+### Final situation
+Here is the final situation of our `nas`, with several snapshots. 
+![Final Situation](https://github.com/finzic/zfs-backup/blob/main/images/multiple-local-snapshots.png)
 
-Now let's check out [[Backup after several snapshots|BackupAfterSeveralSnapshots]]
+Let's say that, after some local snapshot, we made up our mind and now we want to backup all the situation we have on `nas` over to the `backup` server. Let's check out [[Backup after several snapshots|BackupAfterSeveralSnapshots]] ! 
+
