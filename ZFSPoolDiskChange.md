@@ -1,66 +1,14 @@
 # ZFS Pool Disk Change 
+This is the most serious topic in this whole wiki actually :) 
 
-## Basic maintenance ZFS commands 
-Let's first get familiar with some useful ZFS commands
-### `zpool`
-This command enables to create and maintain `zpool`s as a whole, assigning and substituting (whole) disks and managing change.
-The `zpool status` comand shows the present state of a pool : 
-```
-user@nas:~$ zpool status
-  pool: zfspool
- state: ONLINE
-config:
+And this is the area where in my opinion ZFS really shines. 
 
-        NAME                                       STATE     READ WRITE CKSUM
-        zfspool                                    ONLINE       0     0     0
-          raidz1-0                                 ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB33e4cb68-e66806e3  ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB736b0a1e-d314dba7  ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB3dfd818f-9b413e39  ONLINE       0     0     0
+Let's enumerate some scenarios: 
+- One of the disks in my `raidz` vdev shows signs of malfunction and needs to be replaced
+  This is a bad situation that could compromise all of your data if you do not act reasonably fast. Fortunately, `raidz` vdev allows one disk to fail and will preserve all your data anyway. The pool would become `DEGRADED`, your data would be accessible, and you should get a new disk as soon as possible. Of course, you need to get a disk that is at least of the same size of the broken one. 
+- I just want to add more disk space 
+  This seems to be easy, but it is a bit tricky with ZFS. Long story short: in a `raidz` vdev, you need to upgrade ALL of your disks before you see any increase in disk space availability. 
 
-errors: No known data errors
-```
-### `zfs` 
-This command performs lots of different functions at the `filesystem` level. One very common example is to get a list of all filesystems: 
-```
-user@backup:~$ zfs list
-NAME                         USED  AVAIL  REFER  MOUNTPOINT
-backuppool                   475M  18.4G    96K  /mnt/storage
-backuppool/DocumentsBackup   474M  18.4G   474M  /mnt/storage/DocumentsBackup
-testpool                     208K  18.9G    24K  /mnt/test
-buser@backup:~$ 
-```
-
-Another very common usage is to display the list of all snapshots of some filesystem: 
-```
-buser@backup:~$ zfs list -t snapshot backuppool/DocumentsBackup 
-NAME                                             USED  AVAIL  REFER  MOUNTPOINT
-backuppool/DocumentsBackup@2024.07.26-00.48.47    88K      -   474M  -
-buser@backup:~$
-```
-Here we understand that the `backuppool/DocumentsBackup` filesystem has only one snapshot, dated 2024.07.26-00.48.47. 
-
-### Scrub
-The `scrub` operation is used to fix potential problems that have been found on a ZFS pool. 
-Let's launch one . 
-```
-
-user@nas:~$ sudo zpool scrub zfspool 
-user@nas:~$ zpool status
-  pool: zfspool
- state: ONLINE
-  scan: scrub repaired 0B in 00:00:02 with 0 errors on Sun Jul 28 21:20:27 2024
-config:
-
-        NAME                                       STATE     READ WRITE CKSUM
-        zfspool                                    ONLINE       0     0     0
-          raidz1-0                                 ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB33e4cb68-e66806e3  ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB736b0a1e-d314dba7  ONLINE       0     0     0
-            ata-VBOX_HARDDISK_VB3dfd818f-9b413e39  ONLINE       0     0     0
-
-errors: No known data errors
-```
 ## How to Change ZFS Disks on the `raidz` Local Server
 You might want to change one or all your `raidz` disks for various reasons, for example in case of a single disk failure to replace the faulty drive, or to upgrade to bigger storage.
 
