@@ -22,7 +22,7 @@ Two basic scenarios: we leave the 'bad' disk connected, or not.
 
 #### Adding a new disk and maintaining the previous one
 
-The commands involved are 
+The first command involved is
 
 ```
 sudo zpool offline <pool_name> <disk_id_to_be_removed>
