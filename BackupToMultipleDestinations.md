@@ -114,5 +114,6 @@ This is the final situation of snapshots on both backup servers:
 
 This is the final situation of the _Previous Versions_ tabs of the three servers: 
 
+![Multiple Destinations - after remote backup - Previous Versions](https://github.com/finzic/zfs-backup/blob/main/images/multiple-destinations-after-2.png)
 
 Now let's head to some very important maintenance topics: let's start with [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
