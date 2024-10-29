@@ -5,8 +5,10 @@ And this is the area where in my opinion ZFS really shines.
 
 Let's enumerate some scenarios: 
 - One of the disks in my `raidz` vdev shows signs of malfunction and needs to be replaced
+  
   This is a bad situation that could compromise all of your data if you do not act reasonably fast. Fortunately, `raidz` vdev allows one disk to fail and will preserve all your data anyway. The pool would become `DEGRADED`, your data would be accessible, and you should get a new disk as soon as possible. Of course, you need to get a disk that is at least of the same size of the broken one. 
 - I just want to add more disk space 
+  
   This seems to be easy, but it is a bit tricky with ZFS. Long story short: in a `raidz` vdev, you need to upgrade ALL of your disks before you see any increase in disk space availability. 
 
 ## How to Change ZFS Disks on the `raidz` Local Server
