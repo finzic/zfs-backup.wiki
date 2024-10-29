@@ -28,10 +28,11 @@ Enjoy!
 11. [[Making Snapshots on the NAS only|LocalSnapshotsOnly]]
 12. [[Backup after several snapshots|BackupAfterSeveralSnapshots]]
 13. [[Backup to Multiple Destinations|BackupToMultipleDestinations]]
-14. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
-15. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
-16. [[References|References]]
-17. [[History|MyZfsHistory]]
+14. [[Basic Disk Management|ZFSBasicDiskManagement]]
+15. [[How to change disks in a ZFS Pool|ZFSPoolDiskChange]]
+16. [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
+17. [[References|References]]
+18. [[History|MyZfsHistory]]
 
 So let's start with the [[summary|SystemSummary]]. 
 
