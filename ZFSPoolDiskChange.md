@@ -28,12 +28,36 @@ The first command involved is
 sudo zpool offline <pool_name> <disk_id_to_be_removed>
 ``` 
 
-which takes the disk with id `disk_id` offline so it will be not part of the pool's operations. 
+which takes the disk with id `disk_id_to_be_removed` offline so it will be not part of the pool's operations. 
 
 This command shall then be followed by this one:
 
 ```
 sudo zpool replace <pool_name> <disk_id_to_be_removed> <disk_id_to_be_added>
+```
+
+On my `nas` server, I created a new disk with ID `ata-VBOX_HARDDISK_VB3705a07d-9aba9016` and attached to the (virtual) machine. I can do this because it is a virtual machine; on real machines, you might add a new disk to the machine only if you have an available disk port. 
+
+Here is the list ordered by the last column: 
+
+```
+user@nas:~$ ls -la /dev/disk/by-id/ | grep ata | sort -k 11
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574 -> ../../sda
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part1 -> ../../sda1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part2 -> ../../sda2
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part3 -> ../../sda3
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b -> ../../sdb
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b-part1 -> ../../sdb1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b-part9 -> ../../sdb9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70 -> ../../sdc
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70-part1 -> ../../sdc1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70-part9 -> ../../sdc9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2 -> ../../sdd
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2-part1 -> ../../sdd1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2-part9 -> ../../sdd9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB3705a07d-9aba9016 -> ../../sde
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_CD-ROM_VB2-01700376 -> ../../sr0
+user@nas:~$
 ```
 
 
