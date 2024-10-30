@@ -16,11 +16,11 @@ Let's enumerate some scenarios:
 ## How to Change ZFS Disks on the `raidz` Local Server
 You might want to change one or all your `raidz` disks for various reasons, for example in case of a single disk failure to replace the faulty drive, or to upgrade to bigger storage.
 
-### Simple Single Disk Change on `raidz`
+## Simple Single Disk Change on `raidz`
 
 Two basic scenarios: we leave the 'bad' disk connected, or not. 
 
-#### Adding a new disk and maintaining the previous one
+### Adding a new disk and maintaining the previous one
 
 The first command involved is
 
@@ -36,29 +36,181 @@ This command shall then be followed by this one:
 sudo zpool replace <pool_name> <disk_id_to_be_removed> <disk_id_to_be_added>
 ```
 
-On my `nas` server, I created a new disk with ID `ata-VBOX_HARDDISK_VB3705a07d-9aba9016` and attached to the (virtual) machine. I can do this because it is a virtual machine; on real machines, you might add a new disk to the machine only if you have an available disk port. 
+On my `nas` server, I created a new disk with ID `scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016` and attached to the (virtual) machine. I can do this because it is a virtual machine; on real machines, you might add a new disk to the machine only if you have an available disk port. 
 
 Here is the list ordered by the last column: 
 
 ```
-user@nas:~$ ls -la /dev/disk/by-id/ | grep ata | sort -k 11
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574 -> ../../sda
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part1 -> ../../sda1
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part2 -> ../../sda2
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBfbc51701-74fd9574-part3 -> ../../sda3
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b -> ../../sdb
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b-part1 -> ../../sdb1
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VBdecad012-4b4a891b-part9 -> ../../sdb9
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70 -> ../../sdc
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70-part1 -> ../../sdc1
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB9568dd84-31039e70-part9 -> ../../sdc9
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2 -> ../../sdd
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2-part1 -> ../../sdd1
-lrwxrwxrwx  1 root root   10 Oct 29 23:46 ata-VBOX_HARDDISK_VB1600af16-50c06ff2-part9 -> ../../sdd9
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_HARDDISK_VB3705a07d-9aba9016 -> ../../sde
-lrwxrwxrwx  1 root root    9 Oct 29 23:46 ata-VBOX_CD-ROM_VB2-01700376 -> ../../sr0
+user@nas:~$ ls -la /dev/disk/by-id/ | grep scsi-SATA | sort -k 11
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574 -> ../../sda
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part1 -> ../../sda1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part2 -> ../../sda2
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part3 -> ../../sda3
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b -> ../../sdb
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b-part1 -> ../../sdb1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b-part9 -> ../../sdb9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70 -> ../../sdc
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70-part1 -> ../../sdc1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70-part9 -> ../../sdc9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2 -> ../../sdd
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2-part1 -> ../../sdd1
+lrwxrwxrwx  1 root root   10 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2-part9 -> ../../sdd9
+lrwxrwxrwx  1 root root    9 Oct 29 23:46 scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016 -> ../../sde
 user@nas:~$
 ```
+
+`sda` is the system disk; `sdb` through `sdd` are ZFS disk that are part of the pool; `sde` is the new disk. 
+
+As you can see, `sde` is 20GB whereas the previous disks are all 10GB. 
+
+```
+user@nas:~$ lsblk
+NAME                      MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0                       7:0    0  55.4M  1 loop /snap/core18/2846
+loop1                       7:1    0  55.7M  1 loop /snap/core18/2829
+loop2                       7:2    0 326.3M  1 loop /snap/nextcloud/44729
+loop3                       7:3    0 309.1M  1 loop /snap/nextcloud/44812
+loop4                       7:4    0  38.8M  1 loop /snap/snapd/21759
+sda                         8:0    0     8G  0 disk
+├─sda1                      8:1    0     1M  0 part
+├─sda2                      8:2    0   1.8G  0 part /boot
+└─sda3                      8:3    0   6.2G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   6.2G  0 lvm  /
+sdb                         8:16   0    10G  0 disk
+├─sdb1                      8:17   0    10G  0 part
+└─sdb9                      8:25   0     8M  0 part
+sdc                         8:32   0    10G  0 disk
+├─sdc1                      8:33   0    10G  0 part
+└─sdc9                      8:41   0     8M  0 part
+sdd                         8:48   0    10G  0 disk
+├─sdd1                      8:49   0    10G  0 part
+└─sdd9                      8:57   0     8M  0 part
+sde                         8:64   0    20G  0 disk
+sr0                        11:0    1  1024M  0 rom
+user@nas:~$
+```
+
+Oh, an important note: it is VERY important to use disk IDs and not use device names like `sda`, because simply we cannot rely on those disk names being consistent across boots of the system. I have spoken. 
+
+This is the initial state: 
+
+```
+user@nas:~$ zpool status
+  pool: zfspool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:00:02 with 0 errors on Sun Jul 28 21:20:27 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          ONLINE       0     0     0
+          raidz1-0                                       ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+Now let's put `sdb` aka `scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b` offline. 
+
+```
+user@nas:~$ sudo zpool offline zfspool scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b
+user@nas:~$ zpool status
+  pool: zfspool
+ state: DEGRADED
+status: One or more devices has been taken offline by the administrator.
+        Sufficient replicas exist for the pool to continue functioning in a
+        degraded state.
+action: Online the device using 'zpool online' or replace the device with
+        'zpool replace'.
+  scan: scrub repaired 0B in 00:00:02 with 0 errors on Sun Jul 28 21:20:27 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          DEGRADED     0     0     0
+          raidz1-0                                       DEGRADED     0     0     0
+            scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b  OFFLINE      0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+We immediately see that the pool got to the `DEGRADED` state. Moreover, ZFS suggests us what to do: either put the disk back online, or use the command `zpool replace`. 
+
+Be aware of the fact that, immediately after issuing the `zpool replace`, the system will begin the _resilvering_ operation, which aligns data on the newly added disk. That could easily last hours on a, say, multiple Terabytes disk. You should just let it do its work. 
+
+So let's replace `scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b` with the newly added `scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016`: 
+
+```
+user@nas:~$ sudo zpool replace zfspool scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016
+user@nas:~$ zpool status
+  pool: zfspool
+ state: DEGRADED
+status: One or more devices is currently being resilvered.  The pool will
+        continue to function, possibly in a degraded state.
+action: Wait for the resilver to complete.
+  scan: resilver in progress since Wed Oct 30 00:05:55 2024
+        837M / 837M scanned, 533M / 836M issued at 133M/s
+        169M resilvered, 63.76% done, 00:00:02 to go
+config:
+
+        NAME                                               STATE     READ WRITE CKSUM
+        zfspool                                            DEGRADED     0     0     0
+          raidz1-0                                         DEGRADED     0     0     0
+            replacing-0                                    DEGRADED     0     0     0
+              scsi-SATA_VBOX_HARDDISK_VBdecad012-4b4a891b  OFFLINE      0     0     0
+              scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016  ONLINE       0     0     0  (resilvering)
+            scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70    ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2    ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+Here we see that the system is actually replacing the disk and starting the _resilvering_ operation on `scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016`. 
+
+At the end of the operation there is a simple "normal" status, with the new disk: 
+```
+user@nas:~$ zpool status
+  pool: zfspool
+ state: ONLINE
+  scan: resilvered 281M in 00:00:06 with 0 errors on Wed Oct 30 00:06:01 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          ONLINE       0     0     0
+          raidz1-0                                       ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+About available disk space, it has not changed: 
+```
+user@nas:~$ zfs list
+NAME                USED  AVAIL  REFER  MOUNTPOINT
+zfspool             558M  18.5G   128K  /mnt/raid
+zfspool/Documents   555M  18.5G   421M  /mnt/raid/Documents
+```
+And also, all our snapshots are there! 
+```
+user@nas:~$ zfs list -t snapshot
+NAME                                    USED  AVAIL  REFER  MOUNTPOINT
+zfspool/Documents@2024.07.26-00.48.47   346K      -   474M  -
+zfspool/Documents@2024.10.27-21.59.11   128K      -   474M  -
+zfspool/Documents@2024.10.27-22.13.33   128K      -   555M  -
+zfspool/Documents@2024.10.27-22.15.19   117K      -   421M  -
+zfspool/Documents@2024.10.27-22.18.59  95.9K      -   421M  -
+user@nas:~$
+```
+Now we could experiment with physically removing a disk and inserting a new one in its place. 
+
+
 
 
 
