@@ -419,8 +419,4 @@ user@nas:~$
 
 We made it! We changed all 3 disks of the `zfspool` disk pool, and the capacity is finally that of 2 of the 3 bigger disks: about 2 x 20GB, so 40GB. 
 
-## How to Change ZFS Disk on the `mirror` pool on the `backup` server
-
-## How to Change ZFS Disk on the simple 1-disk pool on the `backup` server
-
 Now let's check another topic: [[My Backup Disk is almost full!|MyBackupDiskIsAlmostFull]]
