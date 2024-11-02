@@ -210,14 +210,137 @@ user@nas:~$
 ```
 Now we could experiment with physically removing a disk and inserting a new one in its place. 
 
-
-
-
-
 ### Swapping a drive with a new one. 
 
-## Complete Disk Change on `raidz` pool to augment capacity
-To augment your vdev capacity, you need to perform the Single Change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`
+Let's remove a drive: this simulates a real failure, or the situation when we have no spare SATA ports to use for disk replacing. 
+
+ I removed the disk `scsi-1ATA_VBOX_HARDDISK_VB9568dd84-31039e70`, which was 10GB in size, and added a new 20GB disk. 
+
+ Let's start up the `nas` server. As soon as it boots up, we check the `zpool status`: 
+
+```
+user@nas:~$ zpool status
+  pool: zfspool
+ state: DEGRADED
+status: One or more devices could not be used because the label is missing or
+        invalid.  Sufficient replicas exist for the pool to continue
+        functioning in a degraded state.
+action: Replace the device using 'zpool replace'.
+   see: https://openzfs.github.io/openzfs-docs/msg/ZFS-8000-4J
+  scan: resilvered 281M in 00:00:06 with 0 errors on Wed Oct 30 00:06:01 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          DEGRADED     0     0     0
+          raidz1-0                                       DEGRADED     0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016  ONLINE       0     0     0
+            14696350533427175973                         UNAVAIL      0     0     0  was /dev/disk/by-id/scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70-part1
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+As you can see, loads of useful information are provided by the ZFS commands! `zpool status` even tells us which specific disk was expected to sit as the 2nd disk in the pool, but was `UNAVAIL`able ! 
+
+Now the `lsblk` command tells us that there is a `sdb` with no partitions.
+```
+user@nas:~$ lsblk
+NAME                      MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0                       7:0    0  55.4M  1 loop /snap/core18/2846
+loop1                       7:1    0  55.7M  1 loop /snap/core18/2829
+loop2                       7:2    0 326.3M  1 loop /snap/nextcloud/44729
+loop3                       7:3    0 309.1M  1 loop /snap/nextcloud/44812
+loop4                       7:4    0  38.8M  1 loop /snap/snapd/21759
+sda                         8:0    0     8G  0 disk
+├─sda1                      8:1    0     1M  0 part
+├─sda2                      8:2    0   1.8G  0 part /boot
+└─sda3                      8:3    0   6.2G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   6.2G  0 lvm  /
+sdb                         8:16   0    20G  0 disk
+sdc                         8:32   0    10G  0 disk
+├─sdc1                      8:33   0    10G  0 part
+└─sdc9                      8:41   0     8M  0 part
+sdd                         8:48   0    20G  0 disk
+├─sdd1                      8:49   0    20G  0 part
+└─sdd9                      8:57   0     8M  0 part
+sr0                        11:0    1  1024M  0 rom
+user@nas:~$
+```
+That's interesting. Let's check it also in the `disk/by-id` list: 
+```
+user@nas:~$ ls -la /dev/disk/by-id/
+total 0
+drwxr-xr-x  2 root root 1000 Nov  2 17:49 .
+drwxr-xr-x 10 root root  200 Nov  2 17:49 ..
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 ata-VBOX_CD-ROM_VB2-01700376 -> ../../sr0
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 ata-VBOX_HARDDISK_VB1600af16-50c06ff2 -> ../../sdc
+[...]
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2 -> ../../sdc
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2-part1 -> ../../sdc1
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2-part9 -> ../../sdc9
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016 -> ../../sdd
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016-part1 -> ../../sdd1
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016-part9 -> ../../sdd9
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75 -> ../../sdb
+lrwxrwxrwx  1 root root    9 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574 -> ../../sda
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part1 -> ../../sda1
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part2 -> ../../sda2
+lrwxrwxrwx  1 root root   10 Nov  2 17:49 scsi-SATA_VBOX_HARDDISK_VBfbc51701-74fd9574-part3 -> ../../sda3
+user@nas:~$
+```
+OK, so we found that the only disk without partitions is `/dev/disk/by-id/scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75`. Let's use this one to replace the missing disk. 
+
+```
+user@nas:~$ sudo zpool replace zfspool scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70 scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75
+user@nas:~$ zpool status
+  pool: zfspool
+ state: DEGRADED
+status: One or more devices is currently being resilvered.  The pool will
+        continue to function, possibly in a degraded state.
+action: Wait for the resilver to complete.
+  scan: resilver in progress since Sat Nov  2 18:10:38 2024
+        837M / 837M scanned, 658M / 837M issued at 164M/s
+        205M resilvered, 78.59% done, 00:00:01 to go
+config:
+
+        NAME                                               STATE     READ WRITE CKSUM
+        zfspool                                            DEGRADED     0     0     0
+          raidz1-0                                         DEGRADED     0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016    ONLINE       0     0     0
+            replacing-1                                    DEGRADED     0     0     0
+              14696350533427175973                         UNAVAIL      0     0     0  was /dev/disk/by-id/scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70-part1
+              scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75  ONLINE       0     0     0  (resilvering)
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2    ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+... and after some lengthy resilvering hours we would finally get: 
+```
+user@nas:~$ zpool status
+  pool: zfspool
+ state: ONLINE
+  scan: resilvered 281M in 00:00:05 with 0 errors on Sat Nov  2 18:10:43 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          ONLINE       0     0     0
+          raidz1-0                                       ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+Now the last disk replacement, the most important one: the one that will trigger the pool resizing!
+
+
+### Changing the last disk and augment pool capacity 
+To augment your vdev capacity, you need to perform the Single Change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
+
 
 ## How to Change ZFS Disk on the `mirror` pool on the `backup` server
 
