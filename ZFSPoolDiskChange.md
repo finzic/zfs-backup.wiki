@@ -16,11 +16,7 @@ Let's enumerate some scenarios:
 ## How to Change ZFS Disks on the `raidz` Local Server
 You might want to change one or all your `raidz` disks for various reasons, for example in case of a single disk failure to replace the faulty drive, or to upgrade to bigger storage.
 
-## Simple Single Disk Change on `raidz`
-
-Two basic scenarios: we leave the 'bad' disk connected, or not. 
-
-### Adding a new disk and maintaining the previous one
+## Adding a new disk and maintaining the previous one
 
 The first command involved is
 
@@ -210,7 +206,7 @@ user@nas:~$
 ```
 Now we could experiment with physically removing a disk and inserting a new one in its place. 
 
-### Swapping a drive with a new one. 
+## Swapping a drive with a new one. 
 
 Let's remove a drive: this simulates a real failure, or the situation when we have no spare SATA ports to use for disk replacing. 
 
@@ -337,9 +333,8 @@ user@nas:~$
 
 Now the last disk replacement, the most important one: the one that will trigger the pool resizing!
 
-
-### Changing the last disk and augment pool capacity 
-To augment your vdev capacity, you need to perform the Single Change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
+## Changing the last disk and augment pool capacity 
+To augment your vdev capacity, you need to perform the disk change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
 
 
 ## How to Change ZFS Disk on the `mirror` pool on the `backup` server
