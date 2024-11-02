@@ -333,7 +333,7 @@ user@nas:~$
 
 Now the last disk replacement, the most important one: the one that will trigger the pool resizing!
 
-## Changing the last disk and augment pool capacity 
+## Changing the last disk and augmenting pool capacity 
 
 To augment your vdev capacity, you need to perform the disk change operation N-1 times where N is the number of disks in the pool; before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
 
