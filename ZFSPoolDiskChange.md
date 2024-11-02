@@ -210,7 +210,7 @@ Now we could experiment with physically removing a disk and inserting a new one 
 
 Let's remove a drive: this simulates a real failure, or the situation when we have no spare SATA ports to use for disk replacing. 
 
- I removed the disk `scsi-1ATA_VBOX_HARDDISK_VB9568dd84-31039e70`, which was 10GB in size, and added a new 20GB disk. 
+ I removed the disk `scsi-SATA_VBOX_HARDDISK_VB9568dd84-31039e70`, which was 10GB in size, and added a new 20GB disk. 
 
  Let's start up the `nas` server. As soon as it boots up, we check the `zpool status`: 
 
@@ -334,8 +334,90 @@ user@nas:~$
 Now the last disk replacement, the most important one: the one that will trigger the pool resizing!
 
 ## Changing the last disk and augment pool capacity 
-To augment your vdev capacity, you need to perform the disk change operation N-1 times where N is the number of disks in the pool, and before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
 
+To augment your vdev capacity, you need to perform the disk change operation N-1 times where N is the number of disks in the pool; before performing the Nth substitution, you need to modify a property of the filesystem: `autoexpand`. Let's get to it! 
+
+We detach the last disk from the system and replace it with the new device. 
+
+Before actually replacing the disk in the pool, we need to set the `autoexpand` property: 
+
+```
+user@nas:~$ sudo zpool set autoexpand=on zfspool
+user@nas:~$
+```
+
+Now we launch the replace operation: 
+
+```
+user@nas:~$ sudo zpool replace zfspool scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2 scsi-SATA_VBOX_HARDDISK_VB137e6d9d-217cfd0a
+user@nas:~$ zpool status
+  pool: zfspool
+ state: DEGRADED
+status: One or more devices is currently being resilvered.  The pool will
+        continue to function, possibly in a degraded state.
+action: Wait for the resilver to complete.
+  scan: resilver in progress since Sat Nov  2 20:52:37 2024
+        837M / 837M scanned, 433M / 837M issued at 144M/s
+        129M resilvered, 51.73% done, 00:00:02 to go
+config:
+
+        NAME                                               STATE     READ WRITE CKSUM
+        zfspool                                            DEGRADED     0     0     0
+          raidz1-0                                         DEGRADED     0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016    ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75    ONLINE       0     0     0
+            replacing-2                                    DEGRADED     0     0     0
+              11050710442926509085                         UNAVAIL      0     0     0  was /dev/disk/by-id/scsi-SATA_VBOX_HARDDISK_VB1600af16-50c06ff2-part1
+              scsi-SATA_VBOX_HARDDISK_VB137e6d9d-217cfd0a  ONLINE       0     0     0  (resilvering)
+
+errors: No known data errors
+user@nas:~$
+```
+
+So the silvering operation has started! 
+
+We will wait until the resilvering has completed to check for disk space... 
+
+```
+user@nas:~$ zpool status
+  pool: zfspool
+ state: ONLINE
+  scan: resilvered 281M in 00:00:04 with 0 errors on Sat Nov  2 20:52:41 2024
+config:
+
+        NAME                                             STATE     READ WRITE CKSUM
+        zfspool                                          ONLINE       0     0     0
+          raidz1-0                                       ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB3705a07d-9aba9016  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VBb5503a9e-16b49d75  ONLINE       0     0     0
+            scsi-SATA_VBOX_HARDDISK_VB137e6d9d-217cfd0a  ONLINE       0     0     0
+
+errors: No known data errors
+user@nas:~$
+```
+
+Now the moment we all are waiting for: let's check for the pool capacity!
+
+```
+user@nas:~$ zfs list
+NAME                USED  AVAIL  REFER  MOUNTPOINT
+zfspool             558M  37.9G   128K  /mnt/raid
+zfspool/Documents   555M  37.9G   421M  /mnt/raid/Documents
+```
+
+YAY! Double the disk space! The whole thing worked! 
+
+One last command: we need to set the `autoexpand` property to `off` otherwise the system would waste time and resources and useless logs monitoring for auto expand, so let's turn that off: 
+
+```
+user@nas:~$ sudo zpool set autoexpand=off zfspool
+user@nas:~$ zpool get autoexpand
+NAME     PROPERTY    VALUE   SOURCE
+zfspool  autoexpand  off     default
+user@nas:~$
+```
+
+We made it! We changed all 3 disks of the `zfspool` disk pool, and the capacity is finally that of 2 of the 3 bigger disks: about 2 x 20GB, so 40GB. 
 
 ## How to Change ZFS Disk on the `mirror` pool on the `backup` server
 
