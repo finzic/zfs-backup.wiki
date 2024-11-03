@@ -50,7 +50,7 @@ config:
 
 errors: No known data errors
 ```
-- Set the property `autoexpand` to `on` and perform the replacement: 
+- Set the property `autoexpand` to `on` and perform the second and last replacement: 
 ```
 buser@backup:~$ sudo zpool set autoexpand=on backuppool
 buser@backup:~$ zpool status
