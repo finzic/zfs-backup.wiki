@@ -1,16 +1,21 @@
 ## Welcome to the zfs-backup wiki!
-This project is the result of a lot of sleepless nights and simply lost sleep hours, but also a lot of fun in seeing it work.
-It originated from my obsession with my personal data and the fear of losing it. 
+This project started with the curiosity of gaining an understanding of the ZFS filesystem and quickly evolved in a full-blown personal backup system!
+
+Join me in my journey towards making ZFS easy to understand and immediately useful with real hands-on experience. 
+
+This project is the result of a lot of sleepless nights, but I also had a lot of fun in watching evolve in a tool I use on a daily basis to hold my dearest memories: my family photos, music, and personal videos. 
 
 Enjoy!
 
 ## Quick Summary 
--    Use your Linux box as a NAS Server with powerful features
+-    Use your Linux box as a NAS Server with ZFS RAID disk configuration
 -    Use your leftover Raspberry Pi or similar as a NAS Backup server
- -   Harness the power of ZFS Snapshots and Samba to have all history of both your NAS _AND_ your backup server at your fingertips, available in Windows as "Previous Versions" - just like Windows Restore Points!
--    Easily configure different backup destinations for multiple backup copies
--    ZFS enables to have a secure upgrade path when more disk capacity is needed
 -    Monitor backup progress with a simple progress bar
+-    Harness the power of ZFS Snapshots and Samba to have all history of both your NAS _AND_ your backup server at your fingertips.
+-    Access to your current data ant its past history on Windows as "Previous Versions" - just like Windows Restore Points!
+-    Easily configure different backup destinations for multiple backup copies
+-    Make use of ZFS's industrial-grade features to enjoy a secure upgrade path when more disk capacity is needed
+
 
 
 ## Table of Contents 
