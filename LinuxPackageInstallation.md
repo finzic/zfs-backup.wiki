@@ -16,7 +16,7 @@ Then install at least net-tools to be able to use `ifconfig`:
 
 ## Install packages on server: 
 * zfsutils-linux
-* * ZFS Linux implementation
+  * ZFS Linux implementation
 - pv 
 	- Simple tool that allows to (v)iew information about a (p) pipe. It's a pipe viewer :) 
 - parallel
