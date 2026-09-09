@@ -15,17 +15,17 @@ Then install at least net-tools to be able to use `ifconfig`:
 `sudo apt install net-tools`
 
 ## Install packages on server: 
-	- zfsutils-linux
-		- ZFS Linux implementation
-	- pv 
-		- Simple tool that allows to (v)iew information about a (p) pipe. It's a pipe viewer :) 
-	- parallel
-		- tool that parallelizes the execution of something else. 
-		- It is used to compute `md5sum`s of files in parallel.
-	- avahi-daemon 
-		- useful to be able to reach the machine as `nas.local`
-        - samba
-		- You all need to be able to access to your ZFS marvels from a PC, don't you? 
+* zfsutils-linux
+** ZFS Linux implementation
+- pv 
+	- Simple tool that allows to (v)iew information about a (p) pipe. It's a pipe viewer :) 
+- parallel
+	- tool that parallelizes the execution of something else. 
+	- It is used to compute `md5sum`s of files in parallel.
+- avahi-daemon 
+	- useful to be able to reach the machine as `nas.local`
+- samba
+* - You all need to be able to access to your ZFS marvels from a PC, don't you? 
         - b3sum
                 - faster, parallel hash to verify transfers
         - iperf3
