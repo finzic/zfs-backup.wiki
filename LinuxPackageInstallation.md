@@ -25,11 +25,11 @@ Then install at least net-tools to be able to use `ifconfig`:
 - avahi-daemon 
 	- useful to be able to reach the machine as `nas.local`
 - samba
-* - You all need to be able to access to your ZFS marvels from a PC, don't you? 
-        - b3sum
-                - faster, parallel hash to verify transfers
-        - iperf3
-                - needed to determine transfer speed
+  - You all need to be able to access to your ZFS marvels from a PC, don't you? 
+- b3sum
+  - faster, parallel hash to verify transfers
+- iperf3
+  - needed to determine transfer speed
 
 `sudo apt install zfsutils-linux pv parallel samba b3sum iperf3`
 
